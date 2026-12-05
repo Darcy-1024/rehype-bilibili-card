@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rehype-bilibili-card — Markdown Directive Playground</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">REMARK &amp; REHYPE DIRECTIVE PLUGIN</span>
+          <h1>rehype-bilibili-card</h1>
+          <p class="subtitle">
+            Turn <code>::bilibili{bvid="..." title="..."}</code> Markdown leaf directives into clean responsive Bilibili video cards and embedded detail iframe players.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="theme-btn" class="btn" type="button">Dark Mode</button>
+          <a class="btn" href="https://github.com/Darcy-1024/rehype-bilibili-card" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </header>
+
+      <section class="workbench">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Directive Input</h2>
+            <div class="preset-bar">
+              <button class="chip active" data-preset="full" type="button">Rich Card</button>
+              <button class="chip" data-preset="compact" type="button">No Cover</button>
+              <button class="chip" data-preset="url" type="button">From URL</button>
+            </div>
+          </div>
+
+          <textarea id="directive-input" rows="8" spellcheck="false"></textarea>
+
+          <div class="meta-note">
+            Supports <code>bvid</code>, <code>url</code> (BV / av), <code>title</code>, <code>author</code>, <code>cover</code>, <code>duration</code>, <code>badge</code>, <code>desc</code>, <code>views</code>, <code>danmaku</code>.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Rendered Preview</h2>
+            <div class="tab-bar">
+              <button class="chip active" data-view="card" type="button">Card View</button>
+              <button class="chip" data-view="detail" type="button">Detail Player HTML</button>
+            </div>
+          </div>
+
+          <div id="preview-stage" class="preview-stage"></div>
+
+          <div class="html-out">
+            <span class="out-label">Generated HTML</span>
+            <pre id="html-output"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/demo/main.ts"></script>
+  </body>
+</html>
