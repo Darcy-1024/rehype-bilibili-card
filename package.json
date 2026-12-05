@@ -1,0 +1,33 @@
+{
+  "name": "rehype-bilibili-card",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib/index.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "files": ["dist/lib", "src/styles.css"],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc src/index.ts --module nodenext --target es2022 --strict --declaration --outDir dist/lib && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "node --test src/rehype-bilibili-card.test.ts"
+  },
+  "dependencies": {
+    "hast-util-from-html": "^2.0.3",
+    "hastscript": "^9.0.1",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.4",
+    "@types/node": "^22.0.0",
+    "hast-util-to-html": "^9.0.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0"
+  }
+}
